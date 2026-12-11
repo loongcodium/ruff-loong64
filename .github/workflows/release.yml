@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
 
 env:
-  RUFF_VERSION: 0.17.6
-  RUFF_VSCODE_VERSION: 2026.98.0
+  RUFF_VERSION: 0.17.7
+  RUFF_VSCODE_VERSION: 2026.100.0
 
 jobs:
   build-ruff:
@@ -40,7 +40,7 @@ jobs:
         run: |
           git apply ruff-loong64/patches/ruff.patch
           rm -rf ruff-loong64
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           cache: ''
           python-version: ${{ env.PYTHON_VERSION }}
@@ -50,7 +50,7 @@ jobs:
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           sccache: false
-          maturin-version: v1.15.0
+          maturin-version: v1.16.0
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux }}
           docker-options: ${{ matrix.platform.maturin_docker_options }}
@@ -133,7 +133,7 @@ jobs:
           fetch-depth: ${{ env.FETCH_DEPTH }}
           persist-credentials: false
           repository: astral-sh/ruff-vscode
-      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: 3.x
       - name: Install the latest version of uv
@@ -166,7 +166,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 26.12.1
+          node-version: 26.13.0
           package-manager-cache: false
 
       # Install Node dependencies.
